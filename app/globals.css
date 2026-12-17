@@ -1,26 +1,319 @@
 @import "tailwindcss";
 
+/* =========================================================================
+   ADVMEN STUDIO — Design System
+   Light / editorial / cinematic. White is the canvas, orange is the signal.
+   ========================================================================= */
+
+@theme {
+  /* Brand palette */
+  --color-ink: #111111;
+  --color-ink-80: #3a3a3a;
+  --color-ink-60: #5e5e5e;
+  --color-grey: #777777;
+  --color-orange: #ff6500;
+  --color-orange-soft: #ff8a00;
+  --color-cream: #fff8f3;
+  --color-sand: #f4ece5;
+  --color-line: #e9e2db;
+  --color-paper: #ffffff;
+
+  /* Typography */
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+
+  /* Elevation */
+  --shadow-soft: 0 2px 8px rgba(17, 17, 17, 0.04), 0 12px 40px rgba(17, 17, 17, 0.06);
+  --shadow-lift: 0 8px 20px rgba(17, 17, 17, 0.06), 0 30px 70px rgba(17, 17, 17, 0.1);
+  --shadow-orange: 0 10px 40px rgba(255, 101, 0, 0.28);
+
+  /* Rhythm */
+  --radius-card: 28px;
+  --radius-pill: 999px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --nav-h: 76px;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  border-color: var(--color-line);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv01";
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-orange);
+  color: #fff;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: #d9d0c8;
+  border-radius: 999px;
+  border: 2px solid var(--color-cream);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-orange);
+}
+
+/* =========================  Utilities  ========================= */
+
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1480px;
+  padding-inline: 20px;
+  @media (min-width: 768px) {
+    padding-inline: 40px;
+  }
+  @media (min-width: 1280px) {
+    padding-inline: 64px;
+  }
+}
+
+@utility display-xl {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  font-size: clamp(2.75rem, 9vw, 9.5rem);
+}
+
+/* Hero headline — sized to sit beside the 3D stage without wrapping. */
+@utility display-hero {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  font-size: clamp(2rem, 8.2vw, 4.2rem);
+  @media (min-width: 1024px) {
+    font-size: clamp(3rem, 5.9vw, 5.6rem);
+  }
+}
+
+@utility display-lg {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  font-size: clamp(2.25rem, 6.6vw, 6.25rem);
+}
+
+@utility display-md {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  font-size: clamp(1.75rem, 3.9vw, 3.5rem);
+}
+
+@utility display-sm {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.3rem, 2.1vw, 1.85rem);
+}
+
+@utility kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+@utility lede {
+  font-size: clamp(1rem, 1.25vw, 1.1875rem);
+  line-height: 1.65;
+  color: var(--color-ink-60);
+}
+
+@utility edge-line {
+  border-top: 1px solid var(--color-line);
+}
+
+@utility grain {
+  position: relative;
+}
+
+@utility hover-rise {
+  transition:
+    transform 0.6s var(--ease-out-expo),
+    box-shadow 0.6s var(--ease-out-expo);
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+@utility text-balance-tight {
+  text-wrap: balance;
+}
+
+/* Reveal primitives driven by GSAP / IntersectionObserver */
+/* Resting state for scroll reveals. The reveal itself is played with the Web
+   Animations API (see components/shared/ScrollReveals.tsx) rather than by
+   toggling a class or attribute: React owns this markup, and mutating it
+   before the page segment hydrates produces a hydration mismatch. */
+@utility rv {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+
+/* Top-down wipe.
+   Deliberately a mask, not clip-path: a clip-path'd element reports zero
+   intersection area, so an IntersectionObserver would never fire for it and
+   the media would stay hidden forever. */
+@utility clip-reveal {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0 50%, transparent 50% 100%);
+  mask-image: linear-gradient(to bottom, #000 0 50%, transparent 50% 100%);
+  -webkit-mask-size: 100% 200%;
+  mask-size: 100% 200%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0% 100%;
+  mask-position: 0% 100%;
+}
+
+@utility media-zoom {
+  overflow: hidden;
+  & img,
+  & video {
+    transition: transform 1.1s var(--ease-out-expo);
+    will-change: transform;
+  }
+  &:hover img,
+  &:hover video {
+    transform: scale(1.06);
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* =========================  Keyframes  ========================= */
+
+@keyframes advmen-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes advmen-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes advmen-pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes advmen-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-marquee {
+  animation: advmen-marquee 34s linear infinite;
+}
+.animate-marquee-slow {
+  animation: advmen-marquee 60s linear infinite;
+}
+.animate-spin-slow {
+  animation: advmen-spin 14s linear infinite;
+}
+.animate-float {
+  animation: advmen-float 6s ease-in-out infinite;
+}
+
+/* =========================  Reduced motion  ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rv,
+  .clip-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  #advmen-preloader {
+    display: none !important;
+  }
 }
