@@ -114,7 +114,7 @@ export function CameraScene() {
       >
         <PerspectiveCamera
           makeDefault
-          position={isMobile ? [0, 0.1, 13] : [0.5, 0.45, 11.4]}
+          position={isMobile ? [0, 0.15, 7.4] : [0.5, 0.45, 11.4]}
           fov={isMobile ? 36 : 31}
         />
 

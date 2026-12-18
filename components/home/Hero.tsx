@@ -95,7 +95,7 @@ export function Hero() {
              In flow on small screens (sits between the CTAs and the capability
              strip), absolutely placed beside the headline from lg up. One
              WebGL context either way. */}
-        <div className="pointer-events-none relative z-0 -mx-5 h-[38svh] min-h-[260px] w-[calc(100%+40px)] md:-mx-10 md:w-[calc(100%+80px)] lg:absolute lg:inset-y-0 lg:left-[58%] lg:right-[-4%] lg:m-0 lg:h-auto lg:min-h-0 lg:w-auto">
+        <div className="pointer-events-none relative z-0 -mx-5 h-[50svh] min-h-[380px] w-[calc(100%+40px)] md:-mx-10 md:w-[calc(100%+80px)] lg:absolute lg:inset-y-0 lg:left-[58%] lg:right-[-4%] lg:m-0 lg:h-auto lg:min-h-0 lg:w-auto">
           <CameraStage />
         </div>
 
