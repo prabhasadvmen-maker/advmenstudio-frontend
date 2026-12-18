@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { processSteps } from "@/data/process";
+import { LoopVideo } from "@/components/ui/LoopVideo";
 
 /**
  * Scroll-scrubbed production timeline.
@@ -131,16 +131,15 @@ export function Process() {
                   className={
                     i % 2 === 0
                       ? "pl-20 md:order-2 md:pl-16"
-                      : "pl-20 md:order-1 md:pr-16"
+                      : "pl-20 md:order-1 md:pl-0 md:pr-16"
                   }
                 >
-                  <div className="media-zoom relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] border border-line bg-white">
-                    <Image
-                      src={step.image}
-                      alt={step.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 45vw"
-                      className="object-cover"
+                  <div className="media-zoom relative aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] border border-line bg-white md:mx-auto md:max-w-[26rem]">
+                    <LoopVideo
+                      src={step.video}
+                      poster={step.image}
+                      label={step.imageAlt}
+                      className="absolute inset-0 object-[center_20%]"
                     />
                   </div>
                 </div>

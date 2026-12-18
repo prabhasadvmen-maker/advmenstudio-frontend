@@ -1,6 +1,7 @@
-import Image from "next/image";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ArrowLink } from "@/components/ui/ArrowLink";
+import { siteMedia } from "@/lib/frames";
+import { LoopVideo } from "@/components/ui/LoopVideo";
 
 const formats = [
   "Personal events",
@@ -22,12 +23,11 @@ export function AboutIntro() {
             className="clip-reveal media-zoom relative aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] sm:aspect-[4/4.2]"
             data-rv
           >
-            <Image
-              src="/images/about/on-set.jpg"
-              alt="ADVMEN STUDIO crew working on set with a production slate"
-              fill
-              sizes="(max-width: 1024px) 100vw, 46vw"
-              className="object-cover"
+            <LoopVideo
+              src={siteMedia.homeAbout.video}
+              poster={siteMedia.homeAbout.poster}
+              label={siteMedia.homeAbout.alt}
+              className="absolute inset-0"
             />
           </div>
 
@@ -37,12 +37,11 @@ export function AboutIntro() {
             data-rv-delay="220"
           >
             <div className="media-zoom relative aspect-square">
-              <Image
-                src="/images/about/direction.jpg"
-                alt="Planning and art direction notes before a shoot"
-                fill
-                sizes="230px"
-                className="object-cover"
+              <LoopVideo
+                src={siteMedia.homeAboutInset.video}
+                poster={siteMedia.homeAboutInset.poster}
+                label={siteMedia.homeAboutInset.alt}
+                className="absolute inset-0"
               />
             </div>
           </div>

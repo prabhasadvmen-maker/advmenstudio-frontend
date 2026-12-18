@@ -7,8 +7,10 @@ import { Footer } from "@/components/layout/Footer";
 import { Preloader } from "@/components/layout/Preloader";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { ScrollReveals } from "@/components/shared/ScrollReveals";
+import { FloatingButtons } from "@/components/layout/FloatingButtons";
 import { StructuredData } from "@/components/shared/StructuredData";
 import { SITE_URL, studio } from "@/lib/site";
+import { siteMedia } from "@/lib/frames";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
@@ -52,7 +54,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/images/hero/studio-still.jpg",
+        url: siteMedia.hero.poster,
         width: 1600,
         height: 1067,
         alt: "ADVMEN STUDIO — professional camera setup in the production space",
@@ -63,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ADVMEN STUDIO — We Create Visual Stories",
     description: studio.description,
-    images: ["/images/hero/studio-still.jpg"],
+    images: [siteMedia.hero.poster],
   },
   robots: {
     index: true,
@@ -102,6 +104,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
         </SmoothScroll>
+        <FloatingButtons />
         <ScrollReveals />
       </body>
     </html>

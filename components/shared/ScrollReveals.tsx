@@ -42,11 +42,11 @@ export function ScrollReveals() {
       const frames: Keyframe[] = masked
         ? [{ maskPosition: "0% 100%" }, { maskPosition: "0% 0%" }]
         : [
-            { opacity: 0, transform: "translate3d(0, 28px, 0)" },
+            { opacity: 0, transform: "translate3d(0, 16px, 0)" },
             { opacity: 1, transform: "translate3d(0, 0, 0)" },
           ];
       el.animate(frames, {
-        duration: masked ? 1150 : 900,
+        duration: masked ? 800 : 600,
         delay,
         easing: EASE,
         fill: "forwards",
@@ -60,11 +60,12 @@ export function ScrollReveals() {
           if (!entry.isIntersecting) continue;
           const el = entry.target as HTMLElement;
           observer.unobserve(el);
-          play(el, Number(el.dataset.rvDelay ?? 0) + i * 70);
+          // Stagger is capped so a long list never leaves its tail waiting.
+          play(el, Math.min(Number(el.dataset.rvDelay ?? 0), 180) + Math.min(i * 40, 160));
           i += 1;
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.01 },
+      { rootMargin: "0px 0px 6% 0px", threshold: 0.01 },
     );
 
     pending.forEach((el) => observer.observe(el));

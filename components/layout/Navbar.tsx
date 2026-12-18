@@ -19,8 +19,22 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const [tone, setTone] = useState<"dark" | "light">("light");
 
   useScrollLock(open);
+
+  // Previous routes can stay mounted (but hidden) in the DOM, so a CSS :has()
+  // lookup would see a dark hero that is not on screen. Only count a dark hero
+  // that is actually rendered.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const dark = [...document.querySelectorAll<HTMLElement>('[data-nav-tone="dark"]')].some(
+        (el) => el.getClientRects().length > 0,
+      );
+      setTone(dark ? "dark" : "light");
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
 
   useEffect(() => {
     let last = window.scrollY;
@@ -54,14 +68,15 @@ export function Navbar() {
   return (
     <>
       <motion.header
+        data-tone={tone}
         initial={false}
         animate={{ y: hidden && !open ? "-110%" : "0%" }}
         transition={{ duration: 0.5, ease: EASE }}
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter,border-color] duration-500",
           scrolled || open
-            ? "border-b border-line bg-white/85 backdrop-blur-xl"
-            : "border-b border-transparent bg-transparent",
+            ? "border-b border-line bg-white/90 backdrop-blur-md"
+            : "nav-top border-b border-transparent bg-transparent",
         )}
       >
         <nav
@@ -74,7 +89,10 @@ export function Navbar() {
             className="relative z-10 shrink-0 transition-opacity hover:opacity-70"
             aria-label="ADVMEN STUDIO — home"
           >
-            <Logo height={38} priority />
+            {/* Both marks are rendered; CSS shows the one that reads against
+                whatever the bar is currently sitting on (see .nav-top). */}
+            <Logo height={38} priority className="nav-logo-dark" />
+            <Logo height={38} priority variant="light" className="nav-logo-light" />
           </Link>
 
           {/* Desktop links */}
@@ -87,7 +105,7 @@ export function Navbar() {
                     "group relative inline-flex h-9 items-center rounded-full px-4 text-[0.8125rem] font-medium tracking-tight transition-colors duration-300",
                     isActive(item.href)
                       ? "text-orange"
-                      : "text-ink/70 hover:text-ink",
+                      : "text-[var(--nav-fg-soft)] hover:text-[var(--nav-fg)]",
                   )}
                 >
                   {item.label}
@@ -111,7 +129,7 @@ export function Navbar() {
                 <a
                   key={p.href}
                   href={p.href}
-                  className="group inline-flex items-center gap-1.5 font-mono text-[0.72rem] tracking-[0.06em] text-ink-60 transition-colors hover:text-orange"
+                  className="group inline-flex items-center gap-1.5 font-mono text-[0.72rem] tracking-[0.06em] text-[var(--nav-fg-mute)] transition-colors hover:text-orange"
                 >
                   <Phone className="size-3.5 text-orange" strokeWidth={2} />
                   {p.label}

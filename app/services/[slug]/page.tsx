@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Check } from "lucide-react";
@@ -9,6 +8,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { services, serviceBySlug } from "@/data/services";
 import { portfolio, categoryLabel, type PortfolioCategory } from "@/data/portfolio";
 import { processSteps } from "@/data/process";
+import { LoopVideo } from "@/components/ui/LoopVideo";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -65,6 +65,7 @@ export default async function ServiceDetailPage({
         intro={service.tagline}
         image={service.image}
         imageAlt={service.imageAlt}
+        video={service.video}
         crumbs={[
           { label: "Home", href: "/" },
           { label: "Services", href: "/services" },
@@ -173,21 +174,19 @@ export default async function ServiceDetailPage({
                 <Link
                   key={item.slug}
                   href={`/portfolio/${item.slug}`}
-                  className="rv group relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] bg-ink"
+                  className="rv group relative aspect-[3/4] overflow-hidden rounded-[var(--radius-card)] bg-ink"
                   data-rv
                 >
-                  <Image
-                    src={item.image}
-                    alt={item.imageAlt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 32vw"
-                    className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
+                  <LoopVideo
+                    src={item.video ?? ""}
+                    poster={item.image}
+                    label={item.imageAlt}
+                    className="absolute inset-0 transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
                   <div className="absolute inset-x-5 bottom-5">
                     <span className="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-white/70">
                       {categoryLabel(item.category)}
-                      {item.isDemo ? " · Demo" : ""}
                     </span>
                     <h3 className="mt-1.5 font-display text-xl font-bold uppercase leading-tight tracking-[-0.02em] text-white">
                       {item.title}

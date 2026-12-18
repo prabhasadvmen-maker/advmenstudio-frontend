@@ -1,10 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { services } from "@/data/services";
 import { quickWhatsAppUrl } from "@/lib/whatsapp";
+import { LoopVideo } from "@/components/ui/LoopVideo";
 
 export function ServicesShowcase() {
   return (
@@ -42,12 +42,11 @@ export function ServicesShowcase() {
               />
 
               <div className="media-zoom relative aspect-[4/3] overflow-hidden">
-                <Image
-                  src={service.image}
-                  alt={service.imageAlt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover"
+                <LoopVideo
+                  src={service.video}
+                  poster={service.image}
+                  label={service.imageAlt}
+                  className="absolute inset-0"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/5 to-transparent opacity-80 transition-opacity duration-700 group-hover:opacity-95" />
                 <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-ink/45 to-transparent" />

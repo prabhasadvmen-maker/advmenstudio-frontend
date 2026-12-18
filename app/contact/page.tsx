@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/shared/PageHero";
 import { InquiryForm } from "@/components/contact/InquiryForm";
@@ -9,6 +8,8 @@ import { InstagramIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { contact } from "@/lib/site";
 import { faqs } from "@/data/faqs";
 import { quickWhatsAppUrl } from "@/lib/whatsapp";
+import { siteMedia } from "@/lib/frames";
+import { LoopVideo } from "@/components/ui/LoopVideo";
 
 export const metadata: Metadata = {
   title: "Contact & Booking",
@@ -140,12 +141,11 @@ export default function ContactPage() {
             </div>
 
             <div className="rv relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)]" data-rv data-rv-delay="140">
-              <Image
-                src="/images/studio/slate.jpg"
-                alt="Production slate held before a take at ADVMEN STUDIO"
-                fill
-                sizes="(max-width: 1024px) 100vw, 30vw"
-                className="object-cover"
+              <LoopVideo
+                src={siteMedia.contact.video}
+                poster={siteMedia.contact.poster}
+                label={siteMedia.contact.alt}
+                className="absolute inset-0"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
               <p className="absolute inset-x-6 bottom-6 font-display text-xl font-bold uppercase leading-tight tracking-[-0.02em] text-white">

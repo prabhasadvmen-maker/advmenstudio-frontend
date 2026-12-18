@@ -1,3 +1,5 @@
+import { capabilityMedia, type Media } from "@/lib/frames";
+
 /**
  * Studio capability content.
  *
@@ -10,8 +12,8 @@ export type Capability = {
   id: string;
   title: string;
   description: string;
-  image: string;
-  imageAlt: string;
+  /** Loop shown behind the card. */
+  media: Media;
 };
 
 export const capabilities: Capability[] = [
@@ -20,95 +22,42 @@ export const capabilities: Capability[] = [
     title: "Professional Camera Setup",
     description:
       "Our own camera bodies and lens selection, chosen to cover everything from tight product macros to wide event coverage.",
-    image: "/images/studio/camera-body.jpg",
-    imageAlt: "Professional camera body in the studio",
+    media: capabilityMedia[0],
   },
   {
     id: "rigs",
     title: "Camera Rigs & Support",
     description:
       "Tripods, sliders, gimbals and rigging so the camera can be locked off, floated or moved with intent rather than handheld by default.",
-    image: "/images/studio/camera-rig.jpg",
-    imageAlt: "Camera mounted on a professional support rig",
+    media: capabilityMedia[1],
   },
   {
     id: "lighting",
     title: "Lighting Equipment",
     description:
       "Continuous and shaped lighting with modifiers, flags and gels — the difference between a photo that was taken and one that was lit.",
-    image: "/images/studio/lighting.jpg",
-    imageAlt: "Shaped studio lighting in a production space",
+    media: capabilityMedia[2],
   },
   {
     id: "audio",
     title: "Audio & Microphone Setup",
     description:
       "Dedicated audio capture rather than camera-mic sound: lavaliers, shotgun mics and monitored recording for interviews and dialogue.",
-    image: "/images/studio/audio.jpg",
-    imageAlt: "Professional microphone set up for recording",
+    media: capabilityMedia[3],
   },
   {
     id: "space",
     title: "Production Environment",
     description:
       "A controlled shooting space with backdrops and set areas, so studio work does not depend on finding a location or waiting on the weather.",
-    image: "/images/studio/projection.jpg",
-    imageAlt: "Controlled production environment with directional light",
+    media: capabilityMedia[4],
   },
   {
     id: "post",
     title: "Edit & Post-Production",
     description:
       "In-house editing, colour and sound. Footage does not leave the team between the shoot and the final delivery.",
-    image: "/images/studio/edit-suite.jpg",
-    imageAlt: "Editing timeline during post-production",
-  },
-];
-
-export type StudioFrame = {
-  src: string;
-  alt: string;
-  caption: string;
-  span: "tall" | "wide" | "regular";
-};
-
-/** Behind-the-scenes grid shown on the Studio Setup page and homepage section. */
-export const studioFrames: StudioFrame[] = [
-  {
-    src: "/images/studio/lens.jpg",
-    alt: "Close detail of a professional camera lens",
-    caption: "Glass selection",
-    span: "tall",
-  },
-  {
-    src: "/images/studio/behind-the-scenes.jpg",
-    alt: "Photographer working during a shoot",
-    caption: "On the shoot",
-    span: "regular",
-  },
-  {
-    src: "/images/studio/workstation.jpg",
-    alt: "Post-production workstation in the studio",
-    caption: "Post suite",
-    span: "wide",
-  },
-  {
-    src: "/images/studio/slate.jpg",
-    alt: "Production clapperboard held before a take",
-    caption: "Take one",
-    span: "regular",
-  },
-  {
-    src: "/images/studio/camera-rig.jpg",
-    alt: "Camera on a tripod rig in a bright studio",
-    caption: "Rigged and levelled",
-    span: "regular",
-  },
-  {
-    src: "/images/studio/audio.jpg",
-    alt: "Microphone prepared for an interview recording",
-    caption: "Sound first",
-    span: "tall",
+    media: capabilityMedia[5],
   },
 ];
 

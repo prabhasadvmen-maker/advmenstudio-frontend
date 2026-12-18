@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { LoopVideo } from "@/components/ui/LoopVideo";
 
 type Crumb = { label: string; href?: string };
 
@@ -12,6 +13,7 @@ export function PageHero({
   intro,
   image,
   imageAlt,
+  video,
   crumbs = [],
   children,
 }: {
@@ -22,11 +24,16 @@ export function PageHero({
   intro?: string;
   image?: string;
   imageAlt?: string;
+  /** Looping backdrop; `image` is then used as its poster frame. */
+  video?: string;
   crumbs?: Crumb[];
   children?: React.ReactNode;
 }) {
   return (
     <section
+      // The navbar is transparent over the first section until the page
+      // scrolls, so it needs to know when that section is dark.
+      data-nav-tone={image ? "dark" : undefined}
       className={cn(
         "relative overflow-hidden",
         image ? "bg-ink text-white" : "bg-cream text-ink",
@@ -34,14 +41,23 @@ export function PageHero({
     >
       {image ? (
         <>
-          <Image
-            src={image}
-            alt={imageAlt ?? ""}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover opacity-40"
-          />
+          {video ? (
+            <LoopVideo
+              src={video}
+              poster={image}
+              label={imageAlt ?? ""}
+              className="absolute inset-0 opacity-40"
+            />
+          ) : (
+            <Image
+              src={image}
+              alt={imageAlt ?? ""}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover opacity-40"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-b from-ink/92 via-ink/70 to-ink" />
         </>
       ) : (

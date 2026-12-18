@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { siteMedia } from "@/lib/frames";
 
 /** Shown while the 3D stage loads, and whenever WebGL is unavailable. */
 export function SceneFallback() {
@@ -6,8 +7,8 @@ export function SceneFallback() {
     <div className="absolute inset-0 flex items-center justify-center overflow-hidden p-4">
       <div className="relative h-[76%] max-h-[460px] w-[min(560px,92%)] overflow-hidden rounded-[var(--radius-card)] shadow-[var(--shadow-lift)]">
         <Image
-          src="/images/hero/studio-still.jpg"
-          alt="Professional cinema camera rigged on a tripod in the ADVMEN STUDIO production space"
+          src={siteMedia.hero.poster}
+          alt={siteMedia.hero.alt}
           fill
           priority
           sizes="(max-width: 768px) 92vw, 560px"

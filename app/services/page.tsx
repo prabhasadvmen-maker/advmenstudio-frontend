@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { PageHero } from "@/components/shared/PageHero";
@@ -9,6 +8,7 @@ import { Process } from "@/components/home/Process";
 import { services } from "@/data/services";
 import { quickWhatsAppUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
+import { LoopVideo } from "@/components/ui/LoopVideo";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -61,12 +61,11 @@ export default function ServicesPage() {
                 )}
                 data-rv
               >
-                <Image
-                  src={service.image}
-                  alt={service.imageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 48vw"
-                  className="object-cover"
+                <LoopVideo
+                  src={service.video}
+                  poster={service.image}
+                  label={service.imageAlt}
+                  className="absolute inset-0"
                 />
                 <span className="absolute left-5 top-5 rounded-full bg-white/95 px-3 py-1.5 font-mono text-[0.625rem] tracking-[0.2em] text-ink">
                   {service.index}

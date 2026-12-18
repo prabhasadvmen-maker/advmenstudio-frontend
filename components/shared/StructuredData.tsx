@@ -1,5 +1,6 @@
 import { SITE_URL, contact, studio } from "@/lib/site";
 import { services } from "@/data/services";
+import { siteMedia } from "@/lib/frames";
 
 /** JSON-LD describing the studio, for search engines and AI crawlers. */
 export function StructuredData() {
@@ -12,7 +13,7 @@ export function StructuredData() {
         name: studio.name,
         description: studio.description,
         url: SITE_URL,
-        image: `${SITE_URL}/images/hero/studio-still.jpg`,
+        image: `${SITE_URL}${siteMedia.hero.poster}`,
         telephone: contact.phones.map((p) => p.e164),
         email: contact.email,
         sameAs: [contact.instagramUrl],

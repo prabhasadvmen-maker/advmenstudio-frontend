@@ -58,14 +58,19 @@ These headers only take effect on Vercel — `next dev` and `next start` ignore
 | - | ---- | ----- |
 | 1 | **Ask the studio for a vector logo.** The site uses the supplied `Advmen studio logo.jpeg`, with its white background keyed out and the ink flipped to white for the dark sections — see `public/brand/README.md`. It is sharp at the sizes used, but being JPEG-derived it cannot scale past ~944 px wide. An SVG master would be a drop-in improvement. | `public/brand/`, `lib/brand.ts` |
 | 2 | **Confirm the email address.** It was supplied as `info@advmenatudio.com`, which looks like a typo for `advmenstudio`. One line to change. | `lib/site.ts` → `contact.email` / `contact.emailHref` |
-| 3 | **Replace the demo portfolio.** Every project is professionally presented but marked **Demo**. Swap in real projects, then set `USING_DEMO_PORTFOLIO = false` to drop the markers and the notices. | `data/portfolio.ts`, `lib/site.ts` |
-| 4 | **Replace the placeholder photography.** All images are licence-free stock stand-ins. Overwrite the files in `public/images/**` keeping the same paths and nothing else needs to change. | `public/images/` |
+| 3 | **Add work for the three empty categories.** Events, YouTube and Commercial have no delivered project yet, so their filter buttons do not appear and their service pages show no related work. Both come back on their own as soon as a project with that category is added. | `data/portfolio.ts` |
+| 3b | **Confirm the clients are happy to be shown.** Every project names its client and plays the delivered films publicly. Standard for a production house, but worth a message to each before the site goes live. | `data/portfolio.ts` |
+| 4 | **Optional: supply behind-the-scenes photography.** There is no stock imagery left on the site — every picture is a frame from delivered work. Real set, crew and kit photos would strengthen the About and Studio Setup pages; drop them in and point the entries in `lib/frames.ts` at them. | `lib/frames.ts`, `public/images/` |
 | 5 | **Add real testimonials.** The testimonials array is intentionally empty — no fake names, quotes or ratings were written. Add approved quotes and the homepage section switches from its "verified feedback only" state to a full carousel automatically. | `data/testimonials.ts` |
 | 6 | **Set the live domain.** | `lib/site.ts` → `SITE_URL` |
 
 Nothing on the site publishes client counts, years of experience, project
 statistics, awards or equipment specifications, because none were supplied.
-Studio capabilities are described by category only.
+There is no stock photography, no AI-generated imagery and no placeholder
+project anywhere in the build: every image is a frame from an ADVMEN STUDIO
+shoot and every project is real delivered work.
+Studio capabilities are described by category only, and every project
+description sticks to what the delivered files actually show.
 
 ---
 
@@ -176,7 +181,42 @@ public/images/process/     production timeline
 public/images/cta/         final CTA backdrop
 ```
 
-To add a hover video preview to a portfolio card, drop an `.mp4` into
-`public/videos/` and set `video: "/videos/your-clip.mp4"` on that project in
-`data/portfolio.ts` — the grid plays it on hover automatically and falls back
-to the still elsewhere.
+## Adding video
+
+Masters out of an edit suite are 20 Mbps and 50–250 MB each. None of that
+belongs in a git repo or on a phone's data plan, so every clip goes through one
+command first:
+
+```bash
+npm run video -- <path-to-master.mp4> <slug>
+```
+
+That writes three files and prints their sizes:
+
+| File | What it is |
+| ---- | ---------- |
+| `public/videos/<slug>-preview.mp4` | 8s, muted, ~0.3–0.7 MB — the grid hover preview |
+| `public/videos/<slug>.mp4` | full length with audio, 720p — played on the project page |
+| `public/images/portfolio/<slug>.jpg` | poster frame |
+
+A 48 MB master comes out around 2.3 MB across all three. The poster frame is
+chosen by ffmpeg's `thumbnail` filter, which scores a window of frames and
+keeps the least average-looking one — far better than a fixed timestamp, which
+tends to land on a fade or the back of someone's head. When it still picks
+badly, re-pick just the poster without re-encoding:
+
+```bash
+npm run video -- <master.mp4> <slug> --poster 12 --poster-only
+```
+
+Other flags: `--start <seconds>` and `--len <seconds>` control the hover
+preview window. Requires `ffmpeg` on PATH.
+
+Then wire it into `data/portfolio.ts`:
+
+- `video: "/videos/<slug>-preview.mp4"` gives the card a hover preview and a
+  **Video** badge.
+- `clips: [{ title, src, poster }]` builds the playable wall of delivered
+  pieces on the project page.
+- `orientation: "reel"` makes the card a 9:16 tile, which is what vertical
+  social work should look like in the grid.

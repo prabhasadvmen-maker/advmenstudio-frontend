@@ -28,6 +28,9 @@ export function CameraScene() {
   const scroll = useRef(0);
   const wrapper = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
+  // The hero is the only thing the GL context draws for; once it has scrolled
+  // away there is no reason to keep rendering 60 frames a second.
+  const [inView, setInView] = useState(true);
 
   const isMobile = useIsMobile();
   const reduced = usePrefersReducedMotion();
@@ -37,6 +40,16 @@ export function CameraScene() {
     const id = window.setTimeout(() => setSupported(hasWebGL()), 0);
     return () => window.clearTimeout(id);
   }, []);
+
+  useEffect(() => {
+    const el = wrapper.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      threshold: 0,
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [supported]);
 
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
@@ -89,13 +102,13 @@ export function CameraScene() {
         }}
       >
       <Canvas
-        dpr={isMobile ? [1, 1.4] : [1, 1.9]}
+        dpr={isMobile ? [1, 1.25] : [1, 1.5]}
         gl={{
           antialias: !isMobile,
           alpha: true,
           powerPreference: "high-performance",
         }}
-        frameloop={reduced ? "demand" : "always"}
+        frameloop={reduced || !inView ? "demand" : "always"}
         shadows={!isMobile}
         onCreated={() => setReady(true)}
       >
@@ -111,7 +124,7 @@ export function CameraScene() {
           position={[5, 7, 6]}
           intensity={2.9}
           castShadow={!isMobile}
-          shadow-mapSize={[1024, 1024]}
+          shadow-mapSize={[512, 512]}
           shadow-bias={-0.0005}
         />
         <directionalLight position={[-6, 3, 2]} intensity={1.15} color="#dde4ee" />

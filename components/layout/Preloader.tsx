@@ -22,7 +22,7 @@ export function Preloader() {
     // and their scroll is never locked.
     if (!reduced) document.body.style.overflow = "hidden";
 
-    const DURATION = reduced ? 0 : 1150;
+    const DURATION = reduced ? 0 : 650;
     const start = performance.now();
     let frame = 0;
 

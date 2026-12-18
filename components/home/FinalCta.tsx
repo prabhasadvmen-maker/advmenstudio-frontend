@@ -1,19 +1,18 @@
-import Image from "next/image";
 import { MessageCircle, Phone } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { contact } from "@/lib/site";
 import { quickWhatsAppUrl } from "@/lib/whatsapp";
+import { siteMedia } from "@/lib/frames";
+import { LoopVideo } from "@/components/ui/LoopVideo";
 
 export function FinalCta() {
   return (
     <section className="relative overflow-hidden bg-ink py-24 text-white md:py-36">
-      <Image
-        src="/images/cta/backdrop.jpg"
-        alt=""
-        aria-hidden
-        fill
-        sizes="100vw"
-        className="object-cover opacity-25"
+      <LoopVideo
+        src={siteMedia.cta.video}
+        poster={siteMedia.cta.poster}
+        label={siteMedia.cta.alt}
+        className="absolute inset-0 opacity-25"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/85 to-ink" />
       <div className="pointer-events-none absolute left-1/2 top-1/2 size-[70vw] max-w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange/15 blur-[140px]" />

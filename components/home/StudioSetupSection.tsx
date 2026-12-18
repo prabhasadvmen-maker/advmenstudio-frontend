@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { capabilities } from "@/data/studio";
+import { LoopVideo } from "@/components/ui/LoopVideo";
 
 export function StudioSetupSection() {
   return (
@@ -45,14 +45,16 @@ export function StudioSetupSection() {
               data-rv
               data-rv-delay={i * 60}
             >
-              <Image
-                src={c.image}
-                alt={c.imageAlt}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover opacity-35 transition-all duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07] group-hover:opacity-55"
+              {/* Capability cards carry no photograph: the studio has no shot of
+                  its own kit, and stock gear imagery would imply equipment it
+                  has not confirmed owning. */}
+              <LoopVideo
+                src={c.media.video}
+                poster={c.media.poster}
+                label={c.media.alt}
+                className="absolute inset-0 opacity-40 transition-opacity duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-60"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/25" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/20" />
 
               <div className="relative">
                 <span className="kicker mb-3 block text-orange">

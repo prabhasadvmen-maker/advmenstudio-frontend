@@ -7,7 +7,7 @@ export function Tag({
 }: {
   children: React.ReactNode;
   className?: string;
-  tone?: "neutral" | "orange" | "light" | "demo";
+  tone?: "neutral" | "orange" | "light";
 }) {
   return (
     <span
@@ -16,7 +16,6 @@ export function Tag({
         tone === "neutral" && "border-line bg-white/70 text-ink-60",
         tone === "orange" && "border-orange/30 bg-orange/10 text-orange",
         tone === "light" && "border-white/25 bg-white/10 text-white/80",
-        tone === "demo" && "border-ink/15 bg-ink/85 text-white",
         className,
       )}
     >

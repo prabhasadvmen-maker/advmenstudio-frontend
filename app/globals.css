@@ -201,7 +201,7 @@ html.lenis body {
    before the page segment hydrates produces a hydration mismatch. */
 @utility rv {
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
+  transform: translate3d(0, 16px, 0);
 }
 
 /* Top-down wipe.
@@ -316,4 +316,35 @@ html.lenis body {
   #advmen-preloader {
     display: none !important;
   }
+}
+
+
+/* ---------------------------------------------------------------------------
+   Navbar tone
+   The bar is transparent over the first section until the page scrolls. Most
+   pages open on a light section, but pages whose hero is a photograph mark it
+   data-nav-tone="dark" (see PageHero). While the bar is still transparent
+   (.nav-top) and a dark hero is on the page, it switches to white text and the
+   light logo. Once scrolled the bar turns frosted white and the defaults apply.
+   Done with :has() rather than state so there is no flash and nothing for
+   React to hydrate-mismatch on.
+--------------------------------------------------------------------------- */
+header {
+  --nav-fg: #111111;
+  --nav-fg-soft: rgb(17 17 17 / 0.7);
+  --nav-fg-mute: rgb(17 17 17 / 0.62);
+}
+.nav-logo-light {
+  display: none;
+}
+header.nav-top[data-tone="dark"] {
+  --nav-fg: #ffffff;
+  --nav-fg-soft: rgb(255 255 255 / 0.78);
+  --nav-fg-mute: rgb(255 255 255 / 0.72);
+}
+header.nav-top[data-tone="dark"] .nav-logo-dark {
+  display: none;
+}
+header.nav-top[data-tone="dark"] .nav-logo-light {
+  display: block;
 }

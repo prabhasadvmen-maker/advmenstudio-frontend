@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { PageHero } from "@/components/shared/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CtaBand } from "@/components/shared/CtaBand";
@@ -9,6 +8,8 @@ import { Accordion } from "@/components/ui/Accordion";
 import { services } from "@/data/services";
 import { faqs } from "@/data/faqs";
 import { studio } from "@/lib/site";
+import { siteMedia } from "@/lib/frames";
+import { LoopVideo } from "@/components/ui/LoopVideo";
 
 export const metadata: Metadata = {
   title: "About the Studio",
@@ -57,12 +58,11 @@ export default function AboutPage() {
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-start lg:gap-20">
           <div className="relative">
             <div className="clip-reveal media-zoom relative aspect-[4/5] overflow-hidden rounded-[var(--radius-card)]" data-rv>
-              <Image
-                src="/images/about/team.jpg"
-                alt="The ADVMEN STUDIO team planning a production together"
-                fill
-                sizes="(max-width: 1024px) 100vw, 44vw"
-                className="object-cover"
+              <LoopVideo
+                src={siteMedia.aboutPrimary.video}
+                poster={siteMedia.aboutPrimary.poster}
+                label={siteMedia.aboutPrimary.alt}
+                className="absolute inset-0"
               />
             </div>
             <div
@@ -71,12 +71,11 @@ export default function AboutPage() {
               data-rv-delay="200"
             >
               <div className="media-zoom relative aspect-[4/5]">
-                <Image
-                  src="/images/about/portrait-craft.jpg"
-                  alt="Portrait lighting test in the studio"
-                  fill
-                  sizes="220px"
-                  className="object-cover"
+                <LoopVideo
+                  src={siteMedia.aboutInset.video}
+                  poster={siteMedia.aboutInset.poster}
+                  label={siteMedia.aboutInset.alt}
+                  className="absolute inset-0"
                 />
               </div>
             </div>

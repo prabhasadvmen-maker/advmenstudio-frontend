@@ -43,10 +43,4 @@ export const navItems: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-/**
- * Demo content flag.
- * While `true`, portfolio projects render a visible "Demo" marker so nothing
- * placeholder is ever mistaken for a real, delivered studio project.
- * Flip to `false` once real assets and project details are in `data/portfolio.ts`.
- */
-export const USING_DEMO_PORTFOLIO = true;
+

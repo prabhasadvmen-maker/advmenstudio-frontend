@@ -3,12 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
 import { PortfolioCard } from "./PortfolioCard";
-import { Lightbox, type LightboxSlide } from "./Lightbox";
-import {
-  categories,
-  type PortfolioCategory,
-  type PortfolioItem,
-} from "@/data/portfolio";
+import { categories, type PortfolioCategory, type PortfolioItem } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
 export function PortfolioGrid({
@@ -19,40 +14,11 @@ export function PortfolioGrid({
   showFilters?: boolean;
 }) {
   const [active, setActive] = useState<PortfolioCategory | "all">("all");
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const filtered = useMemo(
     () => (active === "all" ? items : items.filter((i) => i.category === active)),
     [items, active],
   );
-
-  const slides: LightboxSlide[] = useMemo(
-    () =>
-      filtered.flatMap((item) => [
-        {
-          src: item.image,
-          alt: item.imageAlt,
-          title: item.title,
-          caption: item.summary,
-        },
-        ...(item.gallery ?? []).map((g) => ({
-          src: g.src,
-          alt: g.alt,
-          title: item.title,
-          caption: g.alt,
-        })),
-      ]),
-    [filtered],
-  );
-
-  const indexOfItem = (item: PortfolioItem) => {
-    let n = 0;
-    for (const f of filtered) {
-      if (f.slug === item.slug) return n;
-      n += 1 + (f.gallery?.length ?? 0);
-    }
-    return 0;
-  };
 
   const availableCategories = categories.filter(
     (c) => c.id === "all" || items.some((i) => i.category === c.id),
@@ -68,10 +34,7 @@ export function PortfolioGrid({
               <button
                 key={c.id}
                 type="button"
-                onClick={() => {
-                  setActive(c.id);
-                  setLightboxIndex(null);
-                }}
+                onClick={() => setActive(c.id)}
                 aria-pressed={isActive}
                 className={cn(
                   "relative shrink-0 rounded-full border px-5 py-2.5 text-[0.8125rem] font-medium tracking-tight transition-colors duration-300",
@@ -109,29 +72,14 @@ export function PortfolioGrid({
           className="columns-1 gap-5 sm:columns-2 lg:columns-3"
         >
           {filtered.map((item, i) => (
-            <PortfolioCard
-              key={item.slug}
-              item={item}
-              index={i}
-              priority={i < 3}
-              onExpand={() => setLightboxIndex(indexOfItem(item))}
-            />
+            <PortfolioCard key={item.slug} item={item} index={i} priority={i < 3} />
           ))}
         </motion.div>
       </AnimatePresence>
 
       {filtered.length === 0 ? (
-        <p className="py-20 text-center text-ink-60">
-          No projects in this category yet.
-        </p>
+        <p className="py-20 text-center text-ink-60">No projects in this category yet.</p>
       ) : null}
-
-      <Lightbox
-        slides={slides}
-        index={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onIndexChange={setLightboxIndex}
-      />
     </div>
   );
 }
