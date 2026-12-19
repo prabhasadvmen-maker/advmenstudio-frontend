@@ -15,8 +15,7 @@ export const studio = {
 
 export const contact = {
   phones: [
-    { label: "9289377758", href: "tel:+919289377758", e164: "+919289377758" },
-    { label: "9289377759", href: "tel:+919289377759", e164: "+919289377759" },
+    { label: "9711473989", href: "tel:+919711473989", e164: "+919711473989" },
   ],
   /**
    * NOTE FOR THE STUDIO: this address was supplied as `info@advmenatudio.com`.
@@ -28,8 +27,8 @@ export const contact = {
   instagramHandle: "@advmenstudio",
   instagramUrl: "https://www.instagram.com/advmenstudio/",
   /** Primary number used for the WhatsApp booking flow. */
-  whatsappNumber: "919289377758",
-  whatsappBase: "https://wa.me/919289377758",
+  whatsappNumber: "919711473989",
+  whatsappBase: "https://wa.me/919711473989",
 } as const;
 
 export type NavItem = { label: string; href: string };
